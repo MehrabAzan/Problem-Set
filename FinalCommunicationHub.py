@@ -1,5 +1,12 @@
 def find_final_hub(paths):
-    return paths[-1][-1]
+    lstHubA = []
+    lstHubB = []
+    for hubA, hubB in paths:
+        lstHubA.append(hubA)
+        lstHubB.append(hubB)
+    for hubB in lstHubB:
+        if hubB not in lstHubA:
+            return hubB
 
 paths1 = [["Earth", "Mars"], ["Mars", "Titan"], ["Titan", "Europa"]]
 paths2 = [["Alpha", "Beta"], ["Gamma", "Alpha"], ["Beta", "Delta"]]
