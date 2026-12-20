@@ -1,10 +1,15 @@
 def navigate_research_station(station_layout, observations):
-    dictionary = dict()
+    dictionary = {}
     for i, point in enumerate(station_layout):
         dictionary[point] = i
     result = 0
+    previousIdx = 0
     for c in observations:
-        result = dictionary[c]
+        currIdx = dictionary[c]
+        distance = abs(currIdx - previousIdx)
+        previousIdx = currIdx
+        result += distance
+    return result
 
 station_layout1 = "pqrstuvwxyzabcdefghijklmno"
 observations1 = "wildlife"
